@@ -43,7 +43,7 @@ func _spawn_flash() -> void:
 		Vector2(-FLASH_HALF_SIZE, FLASH_HALF_SIZE),
 	])
 	flash.color = Color.WHITE
-	flash.position = BoardLayout.cell_center(services.world.snake.head())
+	flash.position = services.visual_head_position()
 	services.view.snake_fx.add_child(flash)
 	var tween: Tween = flash.create_tween()
 	tween.tween_property(flash, ^"modulate:a", 0.0, FLASH_DURATION_S)

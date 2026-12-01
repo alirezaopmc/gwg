@@ -2,6 +2,8 @@ class_name Hud
 extends Control
 ## Top HUD strip displaying score, stage, goal progress, modifier stacks, and active event timer.
 
+signal pause_requested
+
 const BADGE_ICON_SIZE: Vector2 = Vector2(24.0, 24.0)
 const BADGE_SEPARATION: int = 4
 
@@ -17,9 +19,11 @@ var _last_event_seconds: int = -1
 @onready var _event_box: HBoxContainer = $MarginContainer/Bar/EventBox as HBoxContainer
 @onready var _event_name_label: Label = $MarginContainer/Bar/EventBox/EventNameLabel as Label
 @onready var _event_timer_label: Label = $MarginContainer/Bar/EventBox/EventTimerLabel as Label
+@onready var _pause_button: Button = $MarginContainer/Bar/PauseButton as Button
 
 
 func _ready() -> void:
+	_pause_button.pressed.connect(_on_pause_pressed)
 	if _controller != null or _host != null:
 		_refresh_all()
 
@@ -181,3 +185,7 @@ func _on_event_started(_event: GameEvent) -> void:
 
 func _on_event_ended(_def: EventDef) -> void:
 	_hide_event()
+
+
+func _on_pause_pressed() -> void:
+	pause_requested.emit()
