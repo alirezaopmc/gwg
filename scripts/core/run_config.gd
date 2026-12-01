@@ -32,4 +32,4 @@ func obstacles_for(stage: int) -> int:
 
 ## Returns the snake's starting head cell (board center).
 func start_cell() -> Vector2i:
-	return board_size / 2
+	return Vector2i(board_size.x >> 1, board_size.y >> 1)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ModifierDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/modifier_def.gd" id="1_modifier_def"]
+[ext_resource type="Texture2D" path="res://assets/icons/second_wind.svg" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/modifiers/second_wind.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_modifier_def")
+id = &"second_wind"
+display_name = "Second Wind"
+description = "Survive one fatal collision per stage with a brief freeze."
+icon = ExtResource("2_icon")
+rarity = 2
+max_stacks = 1
+scene = ExtResource("3_scene")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
 [ext_resource type="Resource" path="res://resources/palette.tres" id="2_palette"]
@@ -8,18 +8,35 @@
 [ext_resource type="Script" path="res://scripts/game/board_view.gd" id="6_board_view"]
 [ext_resource type="Script" path="res://scripts/game/item_layer.gd" id="7_item_layer"]
 [ext_resource type="Script" path="res://scripts/game/snake_view.gd" id="8_snake_view"]
+[ext_resource type="Resource" path="res://resources/modifier_pool.tres" id="9_modifier_pool"]
+[ext_resource type="Resource" path="res://resources/event_pool.tres" id="10_event_pool"]
+[ext_resource type="Script" path="res://scripts/game/effect_host.gd" id="11_effect_host"]
+[ext_resource type="Script" path="res://scripts/game/event_director.gd" id="12_event_director"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="13_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/draft_screen.tscn" id="14_draft_screen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over_screen.tscn" id="15_game_over_screen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="16_pause_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/title_screen.tscn" id="17_title_screen"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1_game")
 palette = ExtResource("2_palette")
+modifier_pool = ExtResource("9_modifier_pool")
+event_pool = ExtResource("10_event_pool")
 
-[node name="RunController" type="Node" parent="."]
+[node name="RunController" type="Node" parent="." node_paths=PackedStringArray("clock")]
 script = ExtResource("3_run_controller")
 config = ExtResource("4_run_config")
 clock = NodePath("../TickClock")
 
 [node name="TickClock" type="Node" parent="."]
 script = ExtResource("5_tick_clock")
+
+[node name="EffectHost" type="Node" parent="."]
+script = ExtResource("11_effect_host")
+
+[node name="EventDirector" type="Node" parent="."]
+script = ExtResource("12_event_director")
 
 [node name="GameView" type="Node2D" parent="."]
 
@@ -41,3 +58,13 @@ layer = 5
 
 [node name="Ui" type="CanvasLayer" parent="."]
 layer = 10
+
+[node name="Hud" parent="Ui" instance=ExtResource("13_hud")]
+
+[node name="DraftScreen" parent="Ui" instance=ExtResource("14_draft_screen")]
+
+[node name="GameOverScreen" parent="Ui" instance=ExtResource("15_game_over_screen")]
+
+[node name="PauseOverlay" parent="Ui" instance=ExtResource("16_pause_overlay")]
+
+[node name="TitleScreen" parent="Ui" instance=ExtResource("17_title_screen")]

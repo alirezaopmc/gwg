@@ -15,7 +15,8 @@ var world: World
 
 
 func _ready() -> void:
-	if clock != null and not clock.ticked.is_connected(_on_clock_ticked):
+	assert(clock != null, "RunController: clock must be assigned")
+	if not clock.ticked.is_connected(_on_clock_ticked):
 		clock.ticked.connect(_on_clock_ticked)
 
 

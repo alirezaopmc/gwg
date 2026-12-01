@@ -1,6 +1,9 @@
-[gd_resource type="Resource" script_class="EventPool" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EventPool" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/defs/event_pool.gd" id="1_event_pool"]
+[ext_resource type="Resource" path="res://resources/events/food_rain.tres" id="2_food_rain"]
+[ext_resource type="Resource" path="res://resources/events/blackout.tres" id="3_blackout"]
 
 [resource]
 script = ExtResource("1_event_pool")
+events = Array[Resource]([ExtResource("2_food_rain"), ExtResource("3_blackout")])
