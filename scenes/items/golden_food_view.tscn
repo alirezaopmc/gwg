@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[node name="GoldenFoodView" type="Node2D"]
+
+[node name="Shape" type="Polygon2D" parent="."]
+color = Color(0.98, 0.78, 0.25, 1)
+polygon = PackedVector2Array(0, -12, 9, -8, 12, 0, 9, 8, 0, 12, -9, 8, -12, 0, -9, -8)
+
+[node name="Sparkle" type="CPUParticles2D" parent="."]
+amount = 8
+lifetime = 0.7
+emission_shape = 1
+emission_sphere_radius = 12.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.94, 0.55, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Palette" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/palette.gd" id="1_palette"]
+
+[resource]
+script = ExtResource("1_palette")
+background = Color(0.08, 0.09, 0.12, 1.0)
+grid = Color(0.16, 0.18, 0.24, 1.0)
+snake_head = Color(0.35, 0.9, 0.55, 1.0)
+snake_body = Color(0.22, 0.72, 0.44, 1.0)
+food = Color(0.95, 0.35, 0.35, 1.0)
+obstacle = Color(0.45, 0.48, 0.56, 1.0)
+text = Color(0.94, 0.95, 0.98, 1.0)
+accent = Color(0.98, 0.78, 0.25, 1.0)

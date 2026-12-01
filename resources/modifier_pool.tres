@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModifierPool" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/modifier_pool.gd" id="1_modifier_pool"]
+[ext_resource type="Resource" path="res://resources/modifiers/wraparound.tres" id="2_wraparound"]
+[ext_resource type="Resource" path="res://resources/modifiers/glutton.tres" id="3_glutton"]
+[ext_resource type="Resource" path="res://resources/modifiers/slow_time.tres" id="4_slow_time"]
+[ext_resource type="Resource" path="res://resources/modifiers/second_wind.tres" id="5_second_wind"]
+[ext_resource type="Resource" path="res://resources/modifiers/golden_apple.tres" id="6_golden_apple"]
+
+[resource]
+script = ExtResource("1_modifier_pool")
+modifiers = Array[Resource]([ExtResource("2_wraparound"), ExtResource("3_glutton"), ExtResource("4_slow_time"), ExtResource("5_second_wind"), ExtResource("6_golden_apple")])

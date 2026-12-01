@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="60" height="60" x="2" y="2" rx="12" fill="#181c28" stroke="#2c3347" stroke-width="2"/>
+  <g stroke="#7fa6d6" stroke-width="2.5" stroke-linecap="round" opacity="0.65">
+    <line x1="16" y1="10" x2="12" y2="20"/>
+    <line x1="34" y1="8" x2="30" y2="18"/>
+    <line x1="50" y1="12" x2="46" y2="22"/>
+    <line x1="24" y1="42" x2="20" y2="52"/>
+    <line x1="46" y1="44" x2="42" y2="54"/>
+  </g>
+  <g>
+    <circle cx="19" cy="28" r="7.5" fill="#f25959"/>
+    <circle cx="16.8" cy="25.5" r="2" fill="#ff9e9e"/>
+    <path d="M19 20.5c1-3 3.5-4 5.5-3.5-1 2.2-2.8 3.5-5.5 3.5z" fill="#59e68c"/>
+
+    <circle cx="38" cy="24" r="8.5" fill="#f25959"/>
+    <circle cx="35.5" cy="21.2" r="2.3" fill="#ff9e9e"/>
+    <path d="M38 15.5c1.2-3.2 4-4.2 6-3.7-1.1 2.4-3.1 3.7-6 3.7z" fill="#59e68c"/>
+
+    <circle cx="31" cy="45" r="8" fill="#f25959"/>
+    <circle cx="28.6" cy="42.4" r="2.1" fill="#ff9e9e"/>
+    <path d="M31 37c1.1-3 3.8-4 5.7-3.5-1 2.3-2.9 3.5-5.7 3.5z" fill="#59e68c"/>
+  </g>
+</svg>
