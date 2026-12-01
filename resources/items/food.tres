@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/food_def.gd" id="1_food_def"]
+
+[resource]
+script = ExtResource("1_food_def")
+id = &"food"
+score = 1
+growth = 1
+counts_for_goal = true

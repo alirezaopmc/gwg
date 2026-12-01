@@ -8,5 +8,5 @@ extends Resource
 
 
 ## Called when the snake enters this item's cell; overridden by subclasses.
-func on_contact(_ctx: HookContext) -> void:
+func on_contact(_ctx: ContactContext) -> void:
 	pass
