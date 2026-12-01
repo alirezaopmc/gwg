@@ -37,6 +37,6 @@ func _update_light() -> void:
 	var rect_size: Vector2 = _overlay.get_viewport_rect().size
 	if rect_size.x <= 0.0 or rect_size.y <= 0.0:
 		return
-	var head_pos: Vector2 = BoardLayout.cell_center(services.world.snake.head())
+	var head_pos: Vector2 = services.visual_head_position()
 	_material.set_shader_parameter(&"light_uv", head_pos / rect_size)
 	_material.set_shader_parameter(&"viewport_size", rect_size)

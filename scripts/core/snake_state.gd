@@ -48,6 +48,13 @@ func pop_turn() -> void:
 	_turn_queue.remove_at(0)
 
 
+## Returns the next buffered turn direction, or `Vector2i.ZERO` if none is queued.
+func peek_turn() -> Vector2i:
+	if _turn_queue.is_empty():
+		return Vector2i.ZERO
+	return _turn_queue[0]
+
+
 ## Returns the head cell (first element of `body`).
 func head() -> Vector2i:
 	assert(not body.is_empty(), "SnakeState.head: body is empty")

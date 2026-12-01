@@ -36,6 +36,12 @@ func test_full_run_draft_events_pause_and_game_over() -> void:
 	assert_false(game.effect_host.paused, "host unpaused on resume")
 	assert_false(game.event_director.paused, "director unpaused on resume")
 
+	# HUD pause button also pauses cleanly
+	game.hud.pause_requested.emit()
+	assert_true(game.pause_overlay.visible, "HUD pause_requested opens pause overlay")
+	game.pause_overlay.resume_requested.emit()
+	assert_false(game.pause_overlay.visible, "resume returns to playing")
+
 	# Clear stage 1 -> Draft
 	var world: World = game.run_controller.world
 	world.run.food_eaten = world.config.goal_for(1) - 1

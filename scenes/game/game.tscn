@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
 [ext_resource type="Resource" path="res://resources/palette.tres" id="2_palette"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over_screen.tscn" id="15_game_over_screen"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_overlay.tscn" id="16_pause_overlay"]
 [ext_resource type="PackedScene" path="res://scenes/ui/title_screen.tscn" id="17_title_screen"]
+[ext_resource type="Script" path="res://scripts/game/swipe_input.gd" id="18_swipe_input"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1_game")
@@ -38,6 +39,9 @@ script = ExtResource("11_effect_host")
 [node name="EventDirector" type="Node" parent="."]
 script = ExtResource("12_event_director")
 
+[node name="SwipeInput" type="Node" parent="."]
+script = ExtResource("18_swipe_input")
+
 [node name="GameView" type="Node2D" parent="."]
 
 [node name="BoardView" type="Node2D" parent="GameView"]
@@ -48,7 +52,18 @@ script = ExtResource("7_item_layer")
 
 [node name="BoardOverlay" type="Node2D" parent="GameView"]
 
-[node name="SnakeView" type="Node2D" parent="GameView"]
+[node name="BoardClip" type="Control" parent="GameView"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 36.0
+offset_top = 72.0
+offset_right = 1116.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="SnakeView" type="Node2D" parent="GameView/BoardClip"]
+position = Vector2(-36, -72)
 script = ExtResource("8_snake_view")
 
 [node name="SnakeFx" type="Node2D" parent="GameView"]
