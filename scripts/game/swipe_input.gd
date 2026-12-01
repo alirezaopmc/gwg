@@ -20,9 +20,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_drag(event as InputEventScreenDrag)
 
 
+## Clears any active touch tracking (e.g. across UI/state transitions).
+func reset() -> void:
+	_active_index = NO_TOUCH_INDEX
+	_anchor = Vector2.ZERO
+	_swiped_this_touch = false
+
+
 func _handle_touch(touch: InputEventScreenTouch) -> void:
 	if touch.pressed:
-		if _active_index == NO_TOUCH_INDEX:
+		if _active_index == NO_TOUCH_INDEX or touch.index == _active_index:
 			_active_index = touch.index
 			_anchor = touch.position
 			_swiped_this_touch = false

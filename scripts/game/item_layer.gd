@@ -7,9 +7,14 @@ const SPAWN_DURATION_S: float = 0.14
 const EAT_ARRIVAL_PROGRESS: float = 0.72
 const EAT_POP_DURATION_S: float = 0.08
 const BURST_PARTICLES: int = 8
+const BURST_SPREAD_DEG: float = 180.0
 const BURST_SPEED_MIN: float = 35.0
 const BURST_SPEED_MAX: float = 95.0
+const BURST_SCALE_MIN: float = 3.0
+const BURST_SCALE_MAX: float = 5.0
 const BURST_LIFETIME_S: float = 0.28
+const BURST_CLEANUP_MARGIN_S: float = 0.1
+const FALLBACK_FOOD_COLOR: Color = Color(0.95, 0.35, 0.35, 1.0)
 
 var _board: BoardState
 var _clock: TickClock
@@ -17,6 +22,7 @@ var _snake: SnakeState
 var _fx_layer: Node2D
 var _palette: Palette
 var _views: Dictionary[BoardItem, Node2D] = {}
+var _spawn_tweens: Dictionary[Node2D, Tween] = {}
 var _pending_eaten: Array[Dictionary] = []
 
 
@@ -90,6 +96,8 @@ func _on_item_added(item: BoardItem) -> void:
 		var tween: Tween = view.create_tween()
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.tween_property(view, ^"scale", Vector2.ONE, SPAWN_DURATION_S)
+		_spawn_tweens[view] = tween
+		tween.finished.connect(func() -> void: _spawn_tweens.erase(view))
 
 
 func _on_item_removed(item: BoardItem) -> void:
@@ -126,11 +134,16 @@ func _item_color(item: BoardItem) -> Color:
 		if item.def != null and item.def.id == &"golden_food":
 			return _palette.accent
 		return _palette.food
-	return Color(0.95, 0.35, 0.35, 1.0)
+	return FALLBACK_FOOD_COLOR
 
 
 func _consume_view(view: Node2D, cell: Vector2i, color: Color) -> void:
 	_spawn_eat_burst(BoardLayout.cell_center(cell), color)
+	if _spawn_tweens.has(view):
+		var spawn_tween: Tween = _spawn_tweens[view]
+		_spawn_tweens.erase(view)
+		if is_instance_valid(spawn_tween):
+			spawn_tween.kill()
 	if not view.is_inside_tree():
 		view.queue_free()
 		return
@@ -150,16 +163,16 @@ func _spawn_eat_burst(pos: Vector2, color: Color) -> void:
 	particles.explosiveness = 1.0
 	particles.amount = BURST_PARTICLES
 	particles.lifetime = BURST_LIFETIME_S
-	particles.spread = 180.0
+	particles.spread = BURST_SPREAD_DEG
 	particles.gravity = Vector2.ZERO
 	particles.initial_velocity_min = BURST_SPEED_MIN
 	particles.initial_velocity_max = BURST_SPEED_MAX
-	particles.scale_amount_min = 3.0
-	particles.scale_amount_max = 5.0
+	particles.scale_amount_min = BURST_SCALE_MIN
+	particles.scale_amount_max = BURST_SCALE_MAX
 	particles.color = color
 	_fx_layer.add_child(particles)
 	particles.emitting = true
-	var timer: SceneTreeTimer = _fx_layer.get_tree().create_timer(BURST_LIFETIME_S + 0.1)
+	var timer: SceneTreeTimer = _fx_layer.get_tree().create_timer(BURST_LIFETIME_S + BURST_CLEANUP_MARGIN_S)
 	timer.timeout.connect(func() -> void:
 		if is_instance_valid(particles):
 			particles.queue_free()
@@ -168,6 +181,7 @@ func _spawn_eat_burst(pos: Vector2, color: Color) -> void:
 
 func _clear_views() -> void:
 	_clear_pending_eaten()
+	_spawn_tweens.clear()
 	for item: BoardItem in _views:
 		var view: Node2D = _views[item]
 		if is_instance_valid(view):

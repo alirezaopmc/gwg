@@ -5,11 +5,21 @@ extends Node
 enum State { TITLE, PLAYING, PAUSED, DRAFT, GAME_OVER }
 
 const DRAFT_CHOICE_COUNT: int = 3
+const SCORE_POPUP_FONT_SIZE: int = 16
+const SCORE_POPUP_OFFSET: Vector2 = Vector2(-18.0, -14.0)
+const SCORE_POPUP_SIZE: Vector2 = Vector2(36.0, 24.0)
 const SCORE_POPUP_RISE_PX: float = 24.0
+const SCORE_POPUP_FADE_IN_S: float = 0.04
 const SCORE_POPUP_DURATION_S: float = 0.45
+const SCORE_POPUP_FADE_OUT_RATIO: float = 0.6
+const DEATH_RING_BASE_RADIUS: float = 8.0
 const DEATH_RING_RADIUS: float = 26.0
+const DEATH_RING_WIDTH: float = 4.0
+const DEATH_RING_SEGMENTS: int = 16
 const DEATH_RING_DURATION_S: float = 0.32
 const SHAKE_OFFSET_PX: float = 6.0
+const SHAKE_Y_RATIO: float = 0.5
+const SHAKE_BOUNCE_RATIO: float = 0.7
 const SHAKE_STEP_S: float = 0.045
 
 @export var palette: Palette
@@ -74,6 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _enter_state(new_state: State) -> void:
 	_state = new_state
+	swipe_input.reset()
 	var focus_owner: Control = get_viewport().gui_get_focus_owner()
 	if focus_owner != null:
 		focus_owner.release_focus()
@@ -311,19 +322,19 @@ func _spawn_score_popup(cell: Vector2i, score_delta: int, delay_s: float) -> voi
 	var label: Label = Label.new()
 	label.text = "+%d" % score_delta
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override(&"font_size", 16)
+	label.add_theme_font_size_override(&"font_size", SCORE_POPUP_FONT_SIZE)
 	label.add_theme_color_override(&"font_color", palette.accent)
-	label.position = BoardLayout.cell_center(cell) + Vector2(-18.0, -14.0)
-	label.size = Vector2(36.0, 24.0)
+	label.position = BoardLayout.cell_center(cell) + SCORE_POPUP_OFFSET
+	label.size = SCORE_POPUP_SIZE
 	label.modulate.a = 0.0
 	snake_fx.add_child(label)
 
 	var tween: Tween = label.create_tween()
 	if delay_s > 0.0:
 		tween.tween_interval(delay_s)
-	tween.tween_property(label, ^"modulate:a", 1.0, 0.04)
+	tween.tween_property(label, ^"modulate:a", 1.0, SCORE_POPUP_FADE_IN_S)
 	tween.parallel().tween_property(label, ^"position:y", label.position.y - SCORE_POPUP_RISE_PX, SCORE_POPUP_DURATION_S)
-	tween.tween_property(label, ^"modulate:a", 0.0, SCORE_POPUP_DURATION_S * 0.6)
+	tween.tween_property(label, ^"modulate:a", 0.0, SCORE_POPUP_DURATION_S * SCORE_POPUP_FADE_OUT_RATIO)
 	tween.tween_callback(label.queue_free)
 
 
@@ -339,15 +350,16 @@ func _play_death_feedback() -> void:
 
 	var ring: Line2D = Line2D.new()
 	ring.closed = true
-	ring.width = 4.0
+	ring.width = DEATH_RING_WIDTH
 	ring.default_color = palette.food
 	ring.position = impact_pos
-	ring.points = _circle_points(8.0, 16)
+	ring.points = _circle_points(DEATH_RING_BASE_RADIUS, DEATH_RING_SEGMENTS)
 	snake_fx.add_child(ring)
 
+	var ring_scale: float = DEATH_RING_RADIUS / DEATH_RING_BASE_RADIUS
 	var ring_tween: Tween = ring.create_tween()
 	ring_tween.set_parallel(true)
-	ring_tween.tween_property(ring, ^"scale", Vector2(DEATH_RING_RADIUS / 8.0, DEATH_RING_RADIUS / 8.0), DEATH_RING_DURATION_S)
+	ring_tween.tween_property(ring, ^"scale", Vector2(ring_scale, ring_scale), DEATH_RING_DURATION_S)
 	ring_tween.tween_property(ring, ^"modulate:a", 0.0, DEATH_RING_DURATION_S)
 	ring_tween.chain().tween_callback(ring.queue_free)
 
@@ -355,8 +367,8 @@ func _play_death_feedback() -> void:
 		_shake_tween.kill()
 	game_view.position = Vector2.ZERO
 	_shake_tween = create_tween()
-	_shake_tween.tween_property(game_view, ^"position", Vector2(SHAKE_OFFSET_PX, -SHAKE_OFFSET_PX * 0.5), SHAKE_STEP_S)
-	_shake_tween.tween_property(game_view, ^"position", Vector2(-SHAKE_OFFSET_PX * 0.7, SHAKE_OFFSET_PX * 0.5), SHAKE_STEP_S)
+	_shake_tween.tween_property(game_view, ^"position", Vector2(SHAKE_OFFSET_PX, -SHAKE_OFFSET_PX * SHAKE_Y_RATIO), SHAKE_STEP_S)
+	_shake_tween.tween_property(game_view, ^"position", Vector2(-SHAKE_OFFSET_PX * SHAKE_BOUNCE_RATIO, SHAKE_OFFSET_PX * SHAKE_Y_RATIO), SHAKE_STEP_S)
 	_shake_tween.tween_property(game_view, ^"position", Vector2.ZERO, SHAKE_STEP_S)
 
 

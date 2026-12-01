@@ -137,5 +137,11 @@ func test_swipe_input_steers_continuously_and_detects_tap() -> void:
 	swipe._unhandled_input(up)
 	assert_eq(taps[0], 1, "short touch emits tap")
 
+	# Resetting mid-touch suppresses stale release tap and clears active touch
+	swipe._unhandled_input(down)
+	swipe.reset()
+	swipe._unhandled_input(up)
+	assert_eq(taps[0], 1, "reset mid-touch suppresses stale release tap")
+
 	swipe.get_parent().remove_child(swipe)
 	swipe.queue_free()

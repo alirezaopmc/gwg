@@ -15,6 +15,8 @@ const EYE_SIDE_OFFSET: float = 5.5
 const EYE_SCLERA_RADIUS: float = 3.4
 const EYE_PUPIL_RADIUS: float = 1.8
 const PUPIL_LOOK_OFFSET: float = 1.1
+const ANGLE_SNAP_THRESHOLD: float = 0.002
+const MIN_SEGMENT_LENGTH: float = 0.5
 const BORDER_EPSILON: float = 0.5
 const WRAP_DISTANCE_THRESHOLD: float = BoardLayout.CELL_SIZE * 1.5
 
@@ -35,7 +37,7 @@ func _process(delta: float) -> void:
 		return
 	var target_angle: float = _target_head_angle()
 	var angle_diff: float = absf(angle_difference(_visual_angle, target_angle))
-	var angle_changed: bool = angle_diff > 0.002
+	var angle_changed: bool = angle_diff > ANGLE_SNAP_THRESHOLD
 	if angle_changed:
 		var weight: float = minf(1.0, delta * HEAD_TURN_SPEED)
 		_visual_angle = lerp_angle(_visual_angle, target_angle, weight)
@@ -63,8 +65,10 @@ func _draw() -> void:
 		_draw_ribbon_run(run, spine_color, SPINE_WIDTH, SPINE_RADIUS, is_tail_run)
 
 	var head_pos: Vector2 = compute_head_position(t)
-	draw_circle(head_pos, HEAD_RADIUS, _palette.snake_head)
-	_draw_eyes(head_pos)
+	_draw_head_at(head_pos)
+	var mirrored_head: Vector2 = _wrap_mirrored_head(t, head_pos)
+	if mirrored_head != head_pos:
+		_draw_head_at(mirrored_head)
 
 
 ## Binds `snake`, `palette`, optional `clock`, and `board_size`, snapping visuals to the current body.
@@ -272,7 +276,7 @@ func _draw_tapered_segment(
 ) -> void:
 	var seg: Vector2 = to_pt - from_pt
 	var seg_len: float = seg.length()
-	if seg_len < 0.5:
+	if seg_len < MIN_SEGMENT_LENGTH:
 		return
 	var perp: Vector2 = Vector2(-seg.y, seg.x) / seg_len
 	var half_from: Vector2 = perp * (from_width * 0.5)
@@ -284,6 +288,23 @@ func _draw_tapered_segment(
 		to_pt - half_to,
 	])
 	draw_colored_polygon(quad, color)
+
+
+func _draw_head_at(head_pos: Vector2) -> void:
+	draw_circle(head_pos, HEAD_RADIUS, _palette.snake_head)
+	_draw_eyes(head_pos)
+
+
+func _wrap_mirrored_head(t: float, head_pos: Vector2) -> Vector2:
+	if _curr_body.is_empty() or _prev_body.is_empty():
+		return head_pos
+	var delta: Vector2i = _curr_body[0] - _prev_body[0]
+	if absi(delta.x) <= 1 and absi(delta.y) <= 1:
+		return head_pos
+	var exit_dir: Vector2 = Vector2(float(-signi(delta.x)), float(-signi(delta.y)))
+	var board_span: Vector2 = Vector2(_board_size) * BoardLayout.CELL_SIZE
+	var shift: Vector2 = Vector2(exit_dir.x * board_span.x, exit_dir.y * board_span.y)
+	return head_pos - shift if t < 0.5 else head_pos + shift
 
 
 func _draw_eyes(head_pos: Vector2) -> void:
