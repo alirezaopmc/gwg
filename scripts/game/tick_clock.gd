@@ -48,3 +48,10 @@ func hitstop(seconds: float) -> void:
 func reset_accumulator() -> void:
 	_accum = 0.0
 	_hitstop_remaining = 0.0
+
+
+## Returns normalized [0.0, 1.0] progress toward the next tick.
+func progress() -> float:
+	if interval <= 0.0:
+		return 1.0
+	return clampf(_accum / interval, 0.0, 1.0)

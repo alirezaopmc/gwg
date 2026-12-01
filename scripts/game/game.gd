@@ -121,12 +121,12 @@ func _disconnect_services() -> void:
 func _bind_views(world: World) -> void:
 	board_view.setup(world.board, palette)
 	item_layer.setup(world.board)
-	snake_view.setup(world.snake, palette)
+	snake_view.setup(world.snake, palette, tick_clock)
 
 
 func _advance_to_next_stage() -> void:
 	run_controller.start_stage()
-	snake_view.refresh()
+	snake_view.snap_to_current()
 	event_director.reset_timer()
 	_enter_state(State.PLAYING)
 
@@ -197,8 +197,11 @@ func _read_pick_index(event: InputEvent) -> int:
 	return -1
 
 
-func _on_ticked(_result: TickResult) -> void:
-	snake_view.refresh()
+func _on_ticked(result: TickResult) -> void:
+	if result.moved and not result.died and not result.stage_cleared:
+		snake_view.advance_to_current()
+	else:
+		snake_view.snap_to_current()
 
 
 func _on_stage_cleared(_stage: int) -> void:
