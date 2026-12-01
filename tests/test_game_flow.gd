@@ -17,6 +17,7 @@ func test_full_run_draft_events_pause_and_game_over() -> void:
 	assert_false(game.title_screen.visible)
 	assert_true(game.hud.visible)
 	assert_true(game.tick_clock.running)
+	assert_approx(game.tick_clock.interval, 0.1, 0.0001, "stage 1 runs at 1.5x speed (0.1s)")
 	assert_eq(game.run_controller.world.run.stage, 1)
 
 	# Pause and resume

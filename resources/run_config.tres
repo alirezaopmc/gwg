@@ -6,5 +6,7 @@
 
 [resource]
 script = ExtResource("1_run_config")
+base_interval = 0.1
+min_interval = 0.04
 food_def = ExtResource("2_food")
 obstacle_def = ExtResource("3_obstacle")
