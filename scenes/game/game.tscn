@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
+[ext_resource type="Resource" path="res://resources/palette.tres" id="2_palette"]
+[ext_resource type="Script" path="res://scripts/game/run_controller.gd" id="3_run_controller"]
+[ext_resource type="Resource" path="res://resources/run_config.tres" id="4_run_config"]
+[ext_resource type="Script" path="res://scripts/game/tick_clock.gd" id="5_tick_clock"]
+[ext_resource type="Script" path="res://scripts/game/board_view.gd" id="6_board_view"]
+[ext_resource type="Script" path="res://scripts/game/item_layer.gd" id="7_item_layer"]
+[ext_resource type="Script" path="res://scripts/game/snake_view.gd" id="8_snake_view"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_game")
+palette = ExtResource("2_palette")
+
+[node name="RunController" type="Node" parent="."]
+script = ExtResource("3_run_controller")
+config = ExtResource("4_run_config")
+clock = NodePath("../TickClock")
+
+[node name="TickClock" type="Node" parent="."]
+script = ExtResource("5_tick_clock")
+
+[node name="GameView" type="Node2D" parent="."]
+
+[node name="BoardView" type="Node2D" parent="GameView"]
+script = ExtResource("6_board_view")
+
+[node name="ItemLayer" type="Node2D" parent="GameView"]
+script = ExtResource("7_item_layer")
+
+[node name="BoardOverlay" type="Node2D" parent="GameView"]
+
+[node name="SnakeView" type="Node2D" parent="GameView"]
+script = ExtResource("8_snake_view")
+
+[node name="SnakeFx" type="Node2D" parent="GameView"]
+
+[node name="ScreenFx" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Ui" type="CanvasLayer" parent="."]
+layer = 10
