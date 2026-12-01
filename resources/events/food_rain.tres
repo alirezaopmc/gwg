@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EventDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/defs/event_def.gd" id="1_event_def"]
+[ext_resource type="Texture2D" path="res://assets/icons/food_rain.svg" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/events/food_rain.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_event_def")
+id = &"food_rain"
+display_name = "Food Rain"
+icon = ExtResource("2_icon")
+duration_s = 8.0
+min_stage = 2
+weight = 1
+scene = ExtResource("3_scene")

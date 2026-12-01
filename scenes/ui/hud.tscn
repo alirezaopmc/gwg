@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="2_theme"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_hud")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.113725, 0.133333, 0.180392, 0.92)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 12
+
+[node name="Bar" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Bar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Score: 0"
+
+[node name="StageLabel" type="Label" parent="MarginContainer/Bar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.780392, 0.25098, 1)
+theme_override_font_sizes/font_size = 20
+text = "Stage 1"
+
+[node name="GoalLabel" type="Label" parent="MarginContainer/Bar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0 / 5"
+
+[node name="ModifiersBox" type="HBoxContainer" parent="MarginContainer/Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="EventBox" type="HBoxContainer" parent="MarginContainer/Bar"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EventNameLabel" type="Label" parent="MarginContainer/Bar/EventBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.780392, 0.25098, 1)
+theme_override_font_sizes/font_size = 18
+text = "Event"
+
+[node name="EventTimerLabel" type="Label" parent="MarginContainer/Bar/EventBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0s"

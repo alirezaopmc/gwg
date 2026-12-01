@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/modifiers/golden_apple.gd" id="1_golden_apple"]
+[ext_resource type="Resource" path="res://resources/items/golden_food.tres" id="2_golden_food"]
+
+[node name="GoldenApple" type="Node"]
+script = ExtResource("1_golden_apple")
+golden_food = ExtResource("2_golden_food")
